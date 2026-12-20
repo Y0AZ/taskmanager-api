@@ -2,6 +2,8 @@ package com.yoaz.taskmanager.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.yoaz.taskmanager.dto.TaskRequest;
@@ -29,9 +31,14 @@ public class TaskService {
         return taskRepository.findAll();
     }
 
-    public Task getTaskById(Long id) {
-        return taskRepository.findById(id)
+    public Page<Task> getAllTasks(Pageable pageable) {
+        return taskRepository.findAll(pageable);
+    }
+
+    public TaskResponse getTaskById(Long id) {
+        Task retrievedTask = taskRepository.findById(id)
                 .orElseThrow(() -> new TaskNotFoundException(id));
+        return taskMapper.toResponse(retrievedTask);
     }
 
     public TaskResponse createTask(TaskRequest task) {
@@ -55,8 +62,16 @@ public class TaskService {
         taskRepository.delete(task);
     }
 
-    public List<Task> getTasksByCompletionStatus(boolean status) {
-        return taskRepository.findByCompleted(status);
+    public List<TaskResponse> getTasksByCompletionStatus(boolean status) {
+        final List<Task> completedTasks = taskRepository.findByCompleted(status);
+        return completedTasks.stream()
+                .map(taskMapper::toResponse)
+                .toList();
+    }
+
+    public Page<TaskResponse> getTasksByCompletionStatus(boolean status, Pageable pageable) {
+        final Page<Task> completedTasks = taskRepository.findByCompleted(status, pageable);
+        return completedTasks.map(taskMapper::toResponse);
     }
 
     public List<Task> searchTasksByTitle(String title) {
