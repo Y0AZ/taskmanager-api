@@ -1,6 +1,8 @@
 spring:
   application:
     name: taskmanager
+  profiles:
+    active: dev
 
   # Database configuration
   datasource:
@@ -19,6 +21,26 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+
+#actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, env, loggers, beans, mappings
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    description: A simple task management application built with Spring Boot.
+    version: 1.0.0
+    author: yoaz
 
 # App info
 app:
