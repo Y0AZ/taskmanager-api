@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.yoaz.taskmanager.entity.Task;
 import com.yoaz.taskmanager.service.TaskService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController // @Controller et @RequestBody
@@ -40,13 +42,13 @@ public class TaskController {
     }
 
     @PostMapping
-    public ResponseEntity<Task> createTask(@RequestBody Task task) {
+    public ResponseEntity<Task> createTask(@Valid @RequestBody Task task) {
         Task savedTask = taskService.createTask(task);
         return ResponseEntity.status(201).body(savedTask);
     }
 
     @PutMapping("/{id}")
-    public Task updateTask(@PathVariable Long id, @RequestBody Task updatedTask) {
+    public Task updateTask(@PathVariable Long id, @Valid @RequestBody Task updatedTask) {
         return taskService.updateTask(id, updatedTask);
     }
 
