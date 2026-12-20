@@ -8,6 +8,6 @@ public record TaskRequest(
         @NotBlank(message = "Title is mandatory") @Size(min = 3, max = 100, message = "Title must be between 3 and 100 characters") String title,
 
         @Size(min = 3, max = 1000, message = "Description must be between 3 and 1000 characters") String description,
-
-        Boolean completed) {
+        Boolean completed,
+        Long categoryId) {
 }
